@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="src/Scsl.Cloudflare.R2/Scsl.Cloudflare.R2.csproj" />
+  <Project Path="src/Scsl.Cloudflare/Scsl.Cloudflare.csproj" />
+</Solution>

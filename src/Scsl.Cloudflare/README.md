@@ -1,0 +1,1 @@
+# Scsl.Cloudflare - .net SDK for Cloudflare R2 API

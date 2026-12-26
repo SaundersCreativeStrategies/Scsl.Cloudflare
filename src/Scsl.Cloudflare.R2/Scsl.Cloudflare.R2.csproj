@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+    
+    <PropertyGroup>
+        <RootNamespace>Scsl.Cloudflare.R2</RootNamespace>
+        
+        <!-- NuGet Package Properties (common propertoes inherited from Directory.Build.props) -->
+        <PackageId>Scsl.Cloudflare.R2</PackageId>
+        <version>1.0.0</version>
+        <PackageTags>cloudflare; r2; s3; aws; object-storage; storage; .net; sdk; client; blob-storage; s3-compatible; cloud; upload; download</PackageTags>
+        <PackageDescription>Cloudflare R2 .NET SDK - A simple, efficient, and easy-to-use .NET SDK for interacting with Cloudflare R2 object storage.</PackageDescription>
+    </PropertyGroup>
+    
+    <ItemGroup>
+        <!-- This package will use the official AWS SDK for S3 operations -->
+      <PackageReference Include="AWSSDK.S3" Version="4.1.4.3" />
+      <PackageReference Include="Microsoft.Extensions.Configuration.Abstractions" Version="11.0.1" />
+      <PackageReference Include="Microsoft.Extensions.DependencyInjection.Abstractions" Version="11.0.1" />
+      <PackageReference Include="Microsoft.Extensions.Options" Version="11.0.1" />
+    </ItemGroup>
+    
+    <ItemGroup>
+      <ProjectReference Include="..\Scsl.Cloudflare\Scsl.Cloudflare.csproj" />
+    </ItemGroup>
+
+</Project>
