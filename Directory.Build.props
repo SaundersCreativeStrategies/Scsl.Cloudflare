@@ -1,52 +1,50 @@
 ﻿<Project>
-    <PropertyGroup> 
-        <!-- Multi-targeting: .NET 8 (LTS), .NET 9, .NET 10 --> 
-        <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
-        
-        <!-- Language & Nullablity -->
-        <LangVersion>latest</LangVersion>
-        <ImplicitUsings>enable</ImplicitUsings>
-        <Nullable>enable</Nullable>
-    </PropertyGroup>
-    
-    <PropertyGroup>
-        <Authors>Shane Saunders</Authors>
-        <Company>Saunders Creative Strategies Limited {SCS}</Company>
-        <Copyright>Copyright © 2023-$([System.DateTime]::Now.Year) Saunders Creative Strategies Limited {SCS}. All Rights Reserved.</Copyright>
-        <PackageProjectUrl>https://github.com/SaundersCreativeStrategies/Scsl.CloudFlare</PackageProjectUrl>
-        <RepositoryUrl>https://github.com/SaundersCreativeStrategies/Scsl.CloudFlare.git</RepositoryUrl>
-        <NoWarn>CS1591</NoWarn>
-    </PropertyGroup>
-    
-    <PropertyGroup Condition="'$(Configuration)' == 'Release'">
-        <GenerateDocumentationFile>true</GenerateDocumentationFile>
-        <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
-        <EnablePackageValidation>true</EnablePackageValidation>
-        
-        <!-- Strong Naming - All assemblies are signed with the same key for identity and tamper protection -->
-        <SignAssembly>true</SignAssembly>
-        <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Scsl.Cloudflare.snk</AssemblyOriginatorKeyFile>
-        
-        <!-- SourceLink -->
-        <PublishRepositoryUrl>true</PublishRepositoryUrl>
-        <EmbedUntrackedSources>true</EmbedUntrackedSources>
-        <IncludeSymbols>true</IncludeSymbols>
-        <SymbolPackageFormat>snupkg</SymbolPackageFormat>
-        <RepositoryType>git</RepositoryType>
-        
-        <!-- Trim/AOT Analysis - Disabled -->
-        <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
-        <IsTrimmmable>false</IsTrimmmable>
-        <IsAotCompatible>false</IsAotCompatible>
-        
-        <PackageIcons>scs-logo-600x600.png</PackageIcons>
-        <PackageReadmeFile>README.md</PackageReadmeFile>
-        <PackageLicenseFile>LICENSE</PackageLicenseFile>
-    </PropertyGroup>
-    
-    <ItemGroup Condition="'$(Configuration)' == 'Release'">
-        <None Include="../../images/scs-logo-600x600.png" Pack="true" PackagePath="\" />
-        <None Include="../../README.md" Pack="true" PackagePath="\" />
-        <None Include="../../LICENSE" Pack="true" PackagePath="\" />
-    </ItemGroup>
+  <PropertyGroup>
+    <!-- Multi-targeting: .NET 8 (LTS), .NET 9, .NET 10 -->
+    <TargetFrameworks>net8.0;net9.0;net10.0</TargetFrameworks>
+    <!-- Language & Nullablity -->
+    <LangVersion>latest</LangVersion>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+  </PropertyGroup>
+  <PropertyGroup>
+    <Authors>Shane Saunders</Authors>
+    <Company>Saunders Creative Strategies Limited {SCS}</Company>
+    <Copyright>Copyright © 2023-$([System.DateTime]::Now.Year) Saunders Creative Strategies Limited {SCS}. All Rights Reserved.</Copyright>
+    <PackageProjectUrl>https://github.com/SaundersCreativeStrategies/Scsl.CloudFlare</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/SaundersCreativeStrategies/Scsl.CloudFlare.git</RepositoryUrl>
+    <NoWarn>CS1591</NoWarn>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)' == 'Release'">
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <GeneratePackageOnBuild>true</GeneratePackageOnBuild>
+    <EnablePackageValidation>true</EnablePackageValidation>
+    <!-- Strong Naming - All assemblies are signed with the same key for identity and tamper protection -->
+    <SignAssembly>true</SignAssembly>
+    <AssemblyOriginatorKeyFile>$(MSBuildThisFileDirectory)Scsl.Cloudflare.snk</AssemblyOriginatorKeyFile>
+    <!-- SourceLink -->
+    <PublishRepositoryUrl>true</PublishRepositoryUrl>
+    <EmbedUntrackedSources>true</EmbedUntrackedSources>
+    <IncludeSymbols>true</IncludeSymbols>
+    <SymbolPackageFormat>snupkg</SymbolPackageFormat>
+    <RepositoryType>git</RepositoryType>
+    <!-- Trim/AOT Analysis - Disabled -->
+    <EnableTrimAnalyzer>false</EnableTrimAnalyzer>
+    <IsTrimmmable>false</IsTrimmmable>
+    <IsAotCompatible>false</IsAotCompatible>
+    <PackageIcons>scs-logo-600x600.png</PackageIcons>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
+  </PropertyGroup>
+  <ItemGroup Condition="'$(Configuration)' == 'Release'">
+    <None Include="../../images/scs-logo-600x600.png" Pack="true" PackagePath="\" />
+    <None Include="../../README.md" Pack="true" PackagePath="\" />
+    <None Include="../../LICENSE" Pack="true" PackagePath="\" />
+  </ItemGroup>
+  <ItemGroup>
+    <PackageReference Include="Nerdbank.GitVersioning" Condition="!Exists('packages.config')">
+      <PrivateAssets>all</PrivateAssets>
+      <Version>3.10.94</Version>
+    </PackageReference>
+  </ItemGroup>
 </Project>
